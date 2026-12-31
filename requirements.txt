@@ -1,0 +1,15 @@
+# Core scientific & ML stack
+numpy
+scipy
+pandas
+matplotlib
+torch
+
+# Data loading & video rendering (Allen preprocessing / synced movies)
+h5py
+opencv-python
+imageio-ffmpeg
+
+# Optional: downloading raw Allen Brain Observatory NWB files
+# See data/RAW_DATA_GUIDE.md before installing (allensdk has strict pin requirements).
+# allensdk

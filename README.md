@@ -56,3 +56,11 @@ Learning Assignment/
 * All scripts and notebooks resolve data, plot, and checkpoint directories through `src/paths.py` (`PROJECT_ROOT`-anchored `pathlib.Path` constants), so runs work identically on Windows, Linux, VS Code, and Google Colab regardless of working directory.
 * Core modules are imported from `src` (e.g., `from src.Egron import Egron`).
 * Notebooks call `from src.paths import ensure_experiment_paths; ensure_experiment_paths()` to import functions directly from any experiment runner (`run_pairwise_experiments`, `run_rp_experiments`, `run_combined_moe_experiments`, `run_egron_simulated`).
+
+## Setup & Additional Resources
+* **Install dependencies:**
+  ```bash
+  pip install -r requirements.txt
+  ```
+* **Raw Allen data:** Excluded from Git (~5.3 GB). See [`data/RAW_DATA_GUIDE.md`](data/RAW_DATA_GUIDE.md) for exact dataset links, session IDs, and download/regeneration instructions. Preprocessed binned spike matrices (`data/allen_egron/session_*/*.npz`) and trained checkpoints (`*.pt`) are already included in the repo.
+* **Plots & Presentations (Google Drive):** Generated `plots/` folders and slide decks (`Presenting/`) are stored externally on Google Drive: `[TODO: paste Google Drive folder link here]`
