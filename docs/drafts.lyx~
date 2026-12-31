@@ -1,0 +1,1096 @@
+#LyX 2.3 created this file. For more info see http://www.lyx.org/
+\lyxformat 544
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass article
+\begin_preamble
+% Necessary Commands:
+\usepackage{autobreak}
+\usepackage{relsize}
+% Set vertical space before and after dislpay equations to be longer for better redability:
+\AtBeginDocument{\setlength\abovedisplayskip{12pt}}
+\AtBeginDocument{\setlength\belowdisplayskip{12pt}}
+\AtBeginDocument{\setlength\belowdisplayshortskip{12pt}}
+\AtBeginDocument{\setlength\belowdisplayshortskip{12pt}}
+
+
+% Emlarge the distance between rows of equations in \align enviorment
+\setlength{\jot}{10pt}
+
+% Set space between words to be wider:
+\spaceskip=1.3\fontdimen2\font plus 1\fontdimen3\font minus 1.5\fontdimen4\font
+
+% Convert the Lyx colors into more pleasent colors:
+\usepackage{xcolor}
+\definecolor{blue}{RGB}{12,97,197}
+\definecolor{green}{RGB}{0,128,40}
+\definecolor{red}{RGB}{235,16,16}
+\definecolor{brown}{RGB}{154,58,0}
+\definecolor{orange}{RGB}{231,135,26}
+\definecolor{purple}{RGB}{94,53,177}
+
+% Convert the QED Symbol at the end of proofs to a solid black square (credit: Yakir Oz):
+\usepackage{amssymb}
+\renewcommand{\qedsymbol}{$\blacksquare$}
+
+% Make the layout more similar to Hebrew Article, which I am more used to:
+\renewcommand*{\@seccntformat}[1]{\hspace{0.5cm}\csname the#1\endcsname\hspace{0.5cm}} 
+\usepackage{titlesec}
+\titleformat{\section}{\fontsize{20}{20}\bfseries}{\thesection}{10pt}{}
+\titleformat{\subsection}{\fontsize{15}{15}\bfseries}{\thesubsection}{10pt}{}
+\titleformat{\subsubsection}{\bfseries}{\thesubsubsection}{10pt}{}
+
+% Create disjoint union symbols:
+\makeatletter
+\def\moverlay{\mathpalette\mov@rlay}
+\def\mov@rlay#1#2{\leavevmode\vtop{%
+   \baselineskip\z@skip \lineskiplimit-\maxdimen
+   \ialign{\hfil$\m@th#1##$\hfil\cr#2\crcr}}}
+\newcommand{\charfusion}[3][\mathord]{
+    #1{\ifx#1\mathop\vphantom{#2}\fi
+        \mathpalette\mov@rlay{#2\cr#3}
+      }
+    \ifx#1\mathop\expandafter\displaylimits\fi}
+\makeatother
+\newcommand{\cupdot}{\charfusion[\mathbin]{\cup}{\cdot}}
+\newcommand{\bigcupdot}{\charfusion[\mathop]{\bigcup}{\cdot}}
+
+\newcommand{\kaliLargeLand}{\mathop{\mathlarger{\mathlarger{\mathlarger{\land}}}}}
+
+\newcommand{\indep}{\perp \!\!\! \perp}
+\end_preamble
+\use_default_options true
+\begin_modules
+theorems-ams
+\end_modules
+\maintain_unincluded_children false
+\begin_local_layout
+Style Section
+	Font
+	  Series     Medium
+	  Shape      Smallcaps
+	  Size       Larger
+	  Series     Bold
+	EndFont
+	TocLevel 1
+End
+
+
+Style Section*
+	Font
+	  Series     Medium
+	  Shape      Smallcaps
+	  Size      Larger
+	  Series     Bold
+	EndFont
+End
+
+
+Style Solution
+
+	LabelString           "פיתרון: "
+End
+
+
+Style Notation
+
+	LabelString           "סימון  \thetheorem: "
+End
+
+Style Theorem
+
+	LabelString           "משפט \thetheorem: "
+End
+
+Style Property
+
+	LabelString           "תזכורת: "
+End
+\end_local_layout
+\language english
+\language_package default
+\inputencoding auto
+\fontencoding global
+\font_roman "default" "David"
+\font_sans "default" "David"
+\font_typewriter "default" "David"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\paperfontsize default
+\spacing onehalf
+\use_hyperref true
+\pdf_bookmarks true
+\pdf_bookmarksnumbered false
+\pdf_bookmarksopen false
+\pdf_bookmarksopenlevel 1
+\pdf_breaklinks false
+\pdf_pdfborder false
+\pdf_colorlinks false
+\pdf_backref false
+\pdf_pdfusetitle true
+\papersize default
+\use_geometry true
+\use_package amsmath 1
+\use_package amssymb 1
+\use_package cancel 1
+\use_package esint 1
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 1
+\use_minted 0
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\leftmargin 2.5cm
+\topmargin 2cm
+\rightmargin 2.5cm
+\bottommargin 3cm
+\headheight 0cm
+\headsep 0cm
+\footskip 2cm
+\secnumdepth -2
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation 0bp
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tracking_changes false
+\output_changes false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\end_header
+
+\begin_body
+
+\begin_layout Standard
+\begin_inset CommandInset include
+LatexCommand input
+filename "C:/Users/amitm/OneDrive - huji.ac.il/HUJI/Lyx Templates/MacrosEnglish.lyx"
+
+\end_inset
+
+
+\begin_inset Box Doublebox
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+\begin_inset space \space{}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+
+\size giant
+Drafts
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+
+\size larger
+Amit Meiri - 322271461
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+today
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset space \space{}
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Learning assignemnt
+\end_layout
+
+\begin_layout Subsection
+Learning Maximum Entropy Models
+\end_layout
+
+\begin_layout Standard
+We want to learn a distribution 
+\begin_inset Formula $P$
+\end_inset
+
+ from the data we have, without inserting unwanted or unnoticed biases except
+ for the thing we want to learn.
+\end_layout
+
+\begin_layout Standard
+So we want to maximize the entropy of our learned distribution, that way
+ we don't assume any additional structure.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\[
+H\left[P\right]=-\sum_{\boldsymbol{x}}P\left(\boldsymbol{x}\right)log\ P\left(\boldsymbol{x}\right)
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+However, when learning a distribution, we have training data we want to
+ rely on - for example that the individual means of the variables we modulate
+ will be the same as the empirical ones.
+ This gives us constraints on the 
+\begin_inset Formula $P$
+\end_inset
+
+ we will get as thet solver of the maximum entropy.
+\end_layout
+
+\begin_layout Standard
+We choose the contraints to be the average/mean of the features we care
+ about in the data 
+\begin_inset Formula $f_{i}\left(\boldsymbol{x}\right)$
+\end_inset
+
+.
+ A feature can be the mean of a coordinate, the corelation between two,
+ or any formula we want from the data.
+\end_layout
+
+\begin_layout Standard
+Another obvious constraint is that the sum of all probabilities should be
+ 1.
+\end_layout
+
+\begin_layout Standard
+So overall we actually want to solve a maximization optimization problem
+ with contraint - this gives the langrangian
+\begin_inset Formula 
+\[
+\mathcal{L}\left[P\right]=-\sum_{\boldsymbol{x}}P\left(\boldsymbol{x}\right)log\ P\left(\boldsymbol{x}\right)+\sum_{i}\lambda_{i}\left(\left\langle f_{i}\left(\boldsymbol{x}\right)\right\rangle _{model}-\left\langle f_{i}\left(\boldsymbol{x}\right)\right\rangle _{data}\right)-\mu\left(\sum_{\boldsymbol{x}}P\left(\boldsymbol{x}\right)-1\right)
+\]
+
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\[
+\mathcal{L}\left[P\right]=-\sum_{\boldsymbol{x}}P\left(\boldsymbol{x}\right)ln\ P\left(\boldsymbol{x}\right)+\sum_{i}\lambda_{i}\left(\sum_{\boldsymbol{x}}P\left(\boldsymbol{x}\right)f_{i}\left(\boldsymbol{x}\right)-\left\langle f_{i}\left(\boldsymbol{x}\right)\right\rangle _{data}\right)-\mu\left(\sum_{\boldsymbol{x}}P\left(\boldsymbol{x}\right)-1\right)
+\]
+
+\end_inset
+
+Diffferntitating by the langrange multipliers and comparing to 0, and the
+ same for differentiating by 
+\begin_inset Formula $P$
+\end_inset
+
+, we get
+\begin_inset Formula 
+\[
+P\left(\boldsymbol{x}|\boldsymbol{\lambda}\right)=\frac{1}{Z\left(\boldsymbol{\lambda}\right)}exp\left(\sum_{i}\lambda_{i}f_{i}\left(\boldsymbol{x}\right)\right)
+\]
+
+\end_inset
+
+where 
+\begin_inset Formula 
+\[
+Z\left(\boldsymbol{\lambda}\right)=\sum_{\boldsymbol{x}}exp\left(\sum_{i}\lambda_{i}f_{i}\left(\boldsymbol{x}\right)\right)
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+So to find 
+\begin_inset Formula $P$
+\end_inset
+
+, it remains to find the lambdas 
+\begin_inset Formula $\lambda$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+We want to find the parameters that are most probable, not necessarily know
+ the real one.
+\begin_inset Formula 
+\[
+{\color{gray}\underset{posterior}{\underbrace{{\normalcolor P\left(\boldsymbol{\lambda}|\left\{ \boldsymbol{x}_{n}\right\} \right)}}}}\stackrel{Bayese}{=}\frac{{\color{gray}\overset{prior}{\overbrace{{\normalcolor P\left(\boldsymbol{\lambda}\right)}}}}\cdot{\color{gray}\overset{likelihood}{\overbrace{{\normalcolor P\left(\boldsymbol{x}|\boldsymbol{\lambda}\right)}}}}}{P\left(\left\{ \boldsymbol{x}_{n}\right\} \right)}
+\]
+
+\end_inset
+
+taking out log that makes the sum out of products, it remains to maximize
+ 
+\begin_inset Formula 
+\[
+\frac{ln\ P\left(\boldsymbol{\lambda}|\left\{ \boldsymbol{x}_{n}\right\} \right)}{N}={\color{red}\frac{ln\left(P\left(\boldsymbol{\lambda}\right)\right)-ln\left(P\left(\left\{ \boldsymbol{x}_{n}\right\} \right)\right)}{N}}+{\color{blue}\sum_{i}\lambda_{i}\left\langle f\left(x_{i}\right)\right\rangle _{data}-ln\left(Z\left(\boldsymbol{\lambda}\right)\right)}
+\]
+
+\end_inset
+
+And we can assume it only remains to max the blue part - which is also the
+ mean log-likelihood of the parameters given the data.
+ [other probabilities either constant for each parameter or don't matter].
+\end_layout
+
+\begin_layout Standard
+This is a convex function - simple gradient descent can solve it.
+\end_layout
+
+\begin_layout Standard
+Note also that maximizing this likelihood is proportional to minimizing
+ the KL-divergence for the empirical data's distribution:
+\begin_inset Formula 
+\[
+D_{KL}\left(P_{data}||P_{model}\right)=-H\left(P_{data}\right)-\sum_{\boldsymbol{x}}P_{data}\left(\boldsymbol{x}\right)ln\ P\left(\boldsymbol{x}|\boldsymbol{\lambda}\right)={\color{blue}\sum_{i}\lambda_{i}\left\langle f\left(x_{i}\right)\right\rangle _{data}-ln\left(Z\left(\boldsymbol{\lambda}\right)\right)}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+When differentiating the maximum likelihood we get simple formulas:
+\begin_inset Formula 
+\[
+\frac{\partial ln\ Z}{\partial\lambda_{i}}=\left\langle f_{i}\left(\boldsymbol{x}\right)\right\rangle _{model}
+\]
+
+\end_inset
+
+so
+\begin_inset Formula 
+\[
+\frac{\partial\mathcal{L}\left(\boldsymbol{\lambda}\right)}{\partial\lambda_{i}}=\left\langle f_{i}\left(\boldsymbol{x}\right)\right\rangle _{data}-\left\langle f_{i}\left(\boldsymbol{x}\right)\right\rangle _{model}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Optimizing the model's probablity function
+\end_layout
+
+\begin_layout Standard
+We are given that 
+\begin_inset Formula 
+\[
+P\left(\boldsymbol{x}|\boldsymbol{h},\boldsymbol{J}\right)=\frac{1}{Z}\cdot exp\left(\sum_{i}h_{i}x_{i}+\sum_{i<j}J_{ij}x_{i}x_{j}\right)
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+However, we want to find the opimal 
+\begin_inset Formula $h,J$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Since we can't know if our data is sufficient to determine the perfect ones,
+ we are looking for the most probable ones, given the set of samples - therefore
+ we want to maximize
+\begin_inset Formula 
+\[
+{\color{gray}\underset{posterior}{\underbrace{{\normalcolor P\left(\boldsymbol{h},\boldsymbol{J}|\left\{ \boldsymbol{x}_{n}\right\} \right)}}}}\stackrel{Bayese}{=}\frac{{\color{gray}\overset{prior}{\overbrace{{\normalcolor P\left(\boldsymbol{h},\boldsymbol{J}\right)}}}}\cdot{\color{gray}\overset{likelihood}{\overbrace{{\normalcolor P\left(\boldsymbol{x}|\boldsymbol{h},\boldsymbol{J}\right)}}}}}{P\left(\left\{ \boldsymbol{x}_{n}\right\} \right)}
+\]
+
+\end_inset
+
+ If we assume independence on the samples 
+\begin_inset Formula $\boldsymbol{x}$
+\end_inset
+
+ the probability of all samples is the product of all individuals, we can
+ plug in the probability formula and ge
+\begin_inset Formula 
+\begin{align*}
+P\left(\boldsymbol{h},\boldsymbol{J}|\left\{ \boldsymbol{x}_{n}\right\} \right) & =\frac{{\normalcolor P\left(\boldsymbol{h},\boldsymbol{J}\right)}}{P\left(\left\{ \boldsymbol{x}_{n}\right\} \right)}\cdot\frac{1}{Z^{n}}exp\left(\sum_{n=1}^{N}\left(\sum_{i}h_{i}x_{i}+\sum_{i<j}J_{ij}x_{i}x_{j}\right)\right)\\
+ & =\frac{{\normalcolor P\left(\boldsymbol{h},\boldsymbol{J}\right)}}{P\left(\left\{ \boldsymbol{x}_{n}\right\} \right)}\cdot\frac{1}{Z^{n}}exp\left(\sum_{i}h_{i}\sum_{n=1}^{N}x_{i}^{n}+\sum_{i<j}J_{ij}\sum_{n=1}^{N}x_{i}^{n}x_{j}^{n}\right)\\
+ & =\frac{{\normalcolor P\left(\boldsymbol{h},\boldsymbol{J}\right)}}{P\left(\left\{ \boldsymbol{x}_{n}\right\} \right)}\cdot\frac{1}{Z^{n}}exp\left(N\sum_{i}h_{i}\frac{1}{N}\sum_{n=1}^{N}x_{i}^{n}+N\sum_{i<j}J_{ij}\frac{1}{N}\sum_{n=1}^{N}x_{i}^{n}x_{j}^{n}\right)\\
+ & =\frac{{\normalcolor P\left(\boldsymbol{h},\boldsymbol{J}\right)}}{P\left(\left\{ \boldsymbol{x}_{n}\right\} \right)}\cdot\frac{1}{Z^{n}}exp\left(N\sum_{i}h_{i}\left\langle x_{i}\right\rangle _{data}+N\sum_{i<j}J_{ij}\left\langle x_{i}x_{j}\right\rangle _{data}\right)
+\end{align*}
+
+\end_inset
+
+and if we take 
+\begin_inset Formula $ln$
+\end_inset
+
+ 
+\begin_inset Formula 
+\[
+ln\ P\left(\boldsymbol{h},\boldsymbol{J}|\left\{ \boldsymbol{x}_{n}\right\} \right)=ln\left(P\left(\boldsymbol{h},\boldsymbol{J}\right)\right)-ln\left(P\left(\left\{ \boldsymbol{x}_{n}\right\} \right)\right)+N\sum_{i}h_{i}\left\langle x_{i}\right\rangle _{data}+N\sum_{i<j}J_{ij}\left\langle x_{i}x_{j}\right\rangle _{data}-N\cdot ln\left(Z\right)
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+We can divide everything by N and it won't affect anything
+\begin_inset Formula 
+\[
+ln\ P\left(\boldsymbol{h},\boldsymbol{J}|\left\{ \boldsymbol{x}_{n}\right\} \right)={\color{red}\frac{ln\left(P\left(\boldsymbol{h},\boldsymbol{J}\right)\right)-ln\left(P\left(\left\{ \boldsymbol{x}_{n}\right\} \right)\right)}{N}}+{\color{blue}\sum_{i}h_{i}\left\langle x_{i}\right\rangle _{data}+\sum_{i<j}J_{ij}\left\langle x_{i}x_{j}\right\rangle _{data}-ln\left(Z\right)}
+\]
+
+\end_inset
+
+ And notice that we've already seen that the blue section is the average
+ likelihood of the data 
+\begin_inset Formula $P\left(\boldsymbol{x}|\boldsymbol{h},\boldsymbol{J}\right)$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+So we have in red a constant (assuming equaly distributed prior for the
+ parameters, so when differentiating everything gets the same factor, and
+ a constant evidence for the samples 
+\begin_inset Formula $\boldsymbol{x}$
+\end_inset
+
+), so to maximize 
+\begin_inset Formula $P\left(\boldsymbol{h},\boldsymbol{J}|\left\{ \boldsymbol{x}_{n}\right\} \right)$
+\end_inset
+
+ which gives us the best parameters given our constraints, it's the same
+ as maximizing the average likelihood of all samples
+\end_layout
+
+\begin_layout Standard
+Note that 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{align*}
+\left\langle x_{i}\right\rangle _{\hat{p}} & =\frac{1}{\left(1+e^{-\alpha_{i}}\right)}\cdot\left(e^{-\alpha_{i}\cdot1}\right)\cdot1
+\end{align*}
+
+\end_inset
+
+and in the end the goal is to compare the mean, so the required 
+\begin_inset Formula $\alpha$
+\end_inset
+
+ sustain 
+\begin_inset Formula $\left\langle x_{i}\right\rangle _{\hat{p}}=\left\langle x_{i}\right\rangle _{emp}$
+\end_inset
+
+ so 
+\begin_inset Formula 
+\begin{align*}
+\left\langle x_{i}\right\rangle _{emp}\left(1+e^{-\alpha_{i}}\right) & =e^{-\alpha_{i}}\\
+\left\langle x_{i}\right\rangle _{emp}\left(1+e^{\alpha_{i}}\right) & =1\\
+e^{\alpha_{i}} & =\frac{1-\left\langle x_{i}\right\rangle _{emp}}{\left\langle x_{i}\right\rangle _{emp}}\\
+\alpha_{i} & =log\left(1-\left\langle x_{i}\right\rangle _{emp}\right)-log\left(\left\langle x_{i}\right\rangle _{emp}\right)
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+Finding a stopping condition
+\end_layout
+
+\begin_layout Standard
+For each of the marginals - mean/correlation, denote by 
+\begin_inset Formula $m_{k}$
+\end_inset
+
+ , we want to know how close it is to the real one.
+ the marginal is always calculated as a mean over the 
+\begin_inset Formula $N$
+\end_inset
+
+ samples.
+ Therefore 
+\begin_inset Formula 
+\[
+m_{k}^{emp}=\frac{1}{N}\sum_{n=1}^{N}f\left(\boldsymbol{x}_{n}\right)
+\]
+
+\end_inset
+
+ note that each mean / correlation is basically a bernouli variable with
+ some 
+\begin_inset Formula $p_{k}$
+\end_inset
+
+, so by rules of variance of a mean we get
+\begin_inset Formula 
+\[
+Var\left[m_{k}^{emp}\right]=\frac{p_{k}\left(1-p_{k}\right)}{N}
+\]
+
+\end_inset
+
+So the std we expect that the empirical marginals will have to fluctuate
+ from the real marginal is 
+\begin_inset Formula 
+\[
+\sigma_{k}=\sqrt{\frac{p_{k}\left(1-p_{k}\right)}{N}}
+\]
+
+\end_inset
+
+However, we can't know the true probability, so we can plug in instead the
+ empirical one (in the end they can't be so far apart in a bernouli)
+\begin_inset Formula 
+\[
+\sigma_{k}=\sqrt{\frac{m_{k}^{emp}\left(1-m_{k}^{emp}\right)}{N}}
+\]
+
+\end_inset
+
+Therefore, as we are entering to a gap of 1 std from the 
+\begin_inset Formula $m_{k}$
+\end_inset
+
+ in the model, we might already pass the true 
+\begin_inset Formula $m_{k}$
+\end_inset
+
+ and so we can stop the training.
+ so in each iteration we can check if all marginals sustain foe some 
+\begin_inset Formula $\alpha\in(0,1]$
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\left|m_{k}^{emp}-m_{k}^{model}\right|\leq\alpha\cdot\sigma_{k}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Creating 3rd degree correlations probabilty distirbutions to test on:
+\end_layout
+
+\begin_layout Standard
+We want to test on the pairwise model on distirbutions where there are 3rd
+ degrees correlation and see how it handles.
+\end_layout
+
+\begin_layout Standard
+One option was to use the XOR as we've done.
+\end_layout
+
+\begin_layout Standard
+Another is to construct the boltzman energy model in a specific manner of
+ our choosing.
+\end_layout
+
+\begin_layout Standard
+We can convert the problem to a spin problems, which is more symmetric given
+ 
+\begin_inset Formula $y_{i}\in\left\{ -1,1\right\} $
+\end_inset
+
+ and then convert, because if 
+\begin_inset Formula $x_{i}\in\left\{ 0,1\right\} $
+\end_inset
+
+ then we can always have 
+\begin_inset Formula $y_{i}=2x_{i}-1$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+In this case we want to define the energy as
+\begin_inset Formula 
+\[
+E_{spin}=C_{ijk}\cdot y_{i}y_{j}y_{k}
+\]
+
+\end_inset
+
+Where 
+\begin_inset Formula $C$
+\end_inset
+
+ will be the correlation factor since the energy is only when all 
+\begin_inset Formula $y$
+\end_inset
+
+ are 1.
+ That is, simply group neurons into triplets and make the correlations only
+ inside each triplet.
+\end_layout
+
+\begin_layout Standard
+Inside each triplet, there are 8 possible patterns, out of which half give
+ a product of 1 and half of 
+\begin_inset Formula $-1$
+\end_inset
+
+, so energies are either 
+\begin_inset Formula $C_{ijk}$
+\end_inset
+
+ or 
+\begin_inset Formula $-C_{ijk}$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+This way we get the mean for each 
+\begin_inset Formula $y_{i}$
+\end_inset
+
+ is 0, and so is the correlation.
+\begin_inset Formula 
+\begin{align*}
+\left\langle y_{i}\right\rangle  & =\frac{2e^{+C}-2e^{+C}+4e^{+C}-4e^{-C}}{Z}=0\\
+\left\langle y_{i}y_{j}\right\rangle  & =\frac{2e^{+C}-2e^{+C}+4e^{+C}-4e^{-C}}{Z}=0\\
+\left\langle y_{i}y_{j}y_{k}\right\rangle  & =\frac{4e^{+C}-4e^{-C}}{Z}=tanh\left(C_{ijk}\right)\neq0
+\end{align*}
+
+\end_inset
+
+Then we need to find the parameters 
+\begin_inset Formula $h,J,K$
+\end_inset
+
+ for the boltzmann model that creates such distribution, so we need to change
+ the variable:
+\begin_inset Formula 
+\begin{align*}
+E_{boltzman} & =C_{ijk}\left(2x_{i}-1\right)\left(2x_{j}-1\right)\left(2x_{k}-1\right)\\
+ & =8C_{ijk}x_{i}x_{j}x_{k}-4C\left(x_{i}x_{j}+x_{i}x_{k}+x_{j}x_{k}\right)+2C\left(x_{i}+x_{j}+x_{k}\right)-C
+\end{align*}
+
+\end_inset
+
+So we get 
+\begin_inset Formula 
+\begin{align*}
+h_{i} & =h_{j}=h_{k}=2C_{ijk}\\
+J_{ij} & =J_{ik}=J_{jk}=-4C_{ijk}\\
+K_{ijk} & =8C_{ijk}
+\end{align*}
+
+\end_inset
+
+But now the means aren't 0 because 0 and 1 create mean of 0.5.
+\end_layout
+
+\begin_layout Standard
+And the best 
+\begin_inset Formula $h,J$
+\end_inset
+
+ that explain all this are 0 so this is what the model should converge to.
+\end_layout
+
+\begin_layout Standard
+\begin_inset space \space{}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+In another attempt, we engineered to add also means and correaltions so
+ that the pairwise model will be able to achieve around 50% of the information
+ [heavy AI help to construct the variables], but basically determine
+\begin_inset Formula 
+\[
+E=E_{pairwise}+E_{triplets}
+\]
+
+\end_inset
+
+where we find paramters so that
+\begin_inset Formula 
+\[
+\frac{I_{2}}{I_{N}}=\frac{I_{2}}{I_{2}+I_{(3)}}=50\%
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Comparing parameters with 3rd degree boltzmann distributions:
+\end_layout
+
+\begin_layout Standard
+There is a compensation that when assiging the variables at random, seems
+ to apply: the pairewise variables 
+\begin_inset Formula $J$
+\end_inset
+
+ compensate the distirbution and manage to catch the correlations quite
+ well.
+ Therefore the means parameters 
+\begin_inset Formula $h$
+\end_inset
+
+ need to tune the oppostite direction from the OG than the change of 
+\begin_inset Formula $J$
+\end_inset
+
+, because otherwise the means will change from the OGs because of the change
+ of the pairwise compared to the OG.
+\end_layout
+
+\begin_layout Standard
+The stronger the correlations, even third ones, the pariwise can still account
+ for them if they're all in the same direction and not every triplet is
+ another.
+\end_layout
+
+\begin_layout Subsection
+Why XOR Model Had 
+\begin_inset Formula $I_{2}\neq0$
+\end_inset
+
+:
+\end_layout
+
+\begin_layout Standard
+We defined 
+\begin_inset Formula $I_{2}$
+\end_inset
+
+ as 
+\begin_inset Formula $H\left[\hat{P}^{(1)}\right]-H\left[\hat{P}^{(2)}\right]$
+\end_inset
+
+.
+ Let's calculate them for 
+\begin_inset Formula $x_{1},x_{2}\sim Ber\left(p\right)$
+\end_inset
+
+ and 
+\begin_inset Formula $x_{3}=x_{1}\oplus x_{2}$
+\end_inset
+
+ 
+\begin_inset Formula 
+\[
+\left\langle x_{1}\right\rangle =\left\langle x_{2}\right\rangle =p
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\left\langle x_{1}x_{2}\right\rangle =\left\langle x_{1}\right\rangle \left\langle x_{2}\right\rangle =p^{2}
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\left\langle x_{3}\right\rangle =P\left(x_{1}=1,x_{2}=0\right)+P\left(x_{1}=0,x_{2}=1\right)=2p\left(1-p\right)
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\left\langle x_{1}x_{3}\right\rangle =\left\langle x_{2}x_{3}\right\rangle =P\left(x_{1}=1,x_{2}=0\right)=p\left(1-p\right)
+\]
+
+\end_inset
+
+So 
+\begin_inset Formula 
+\[
+Cov\left(x_{1},x_{3}\right)=Cov\left(x_{2},x_{3}\right)=p\left(1-p\right)-p\cdot2p\left(1-p\right)=p\left(1-p\right)\left(1-2p\right)
+\]
+
+\end_inset
+
+ So only for 
+\begin_inset Formula $p=0.5$
+\end_inset
+
+ we get zero covaraince and thus 0 correlation.
+\end_layout
+
+\begin_layout Standard
+We chose 
+\begin_inset Formula $p=0.75$
+\end_inset
+
+ in the run because I originally wanted that not all patterns will have
+ the same probability.
+\end_layout
+
+\begin_layout Subsection
+Why Only 4 probabiliy values in the triplets case:
+\end_layout
+
+\begin_layout Standard
+The probability of the pattern depends only on the number of triplets with
+ the same parity (w.l.g), odd parity.
+ Because we defined
+\begin_inset Formula 
+\begin{align*}
+E_{boltzman} & =C_{ijk}\left(2x_{i}-1\right)\left(2x_{j}-1\right)\left(2x_{k}-1\right)\\
+ & =8C_{ijk}x_{i}x_{j}x_{k}-4C\left(x_{i}x_{j}+x_{i}x_{k}+x_{j}x_{k}\right)+2C\left(x_{i}+x_{j}+x_{k}\right)-C
+\end{align*}
+
+\end_inset
+
+So if 0 or 2 neurons fire together we get 
+\begin_inset Formula $-C$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+If 1 or 3 fire together we get 
+\begin_inset Formula $+C$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+And since all neurons are distributed the same 
+\begin_inset Formula $\left(h=2C\right)$
+\end_inset
+
+ all different cases of which is the pair that don't fire are symmetric.
+\end_layout
+
+\begin_layout Standard
+Therefore each triplet has only 2 states, depends on parity, and all triplets
+ are the same so it doesnt matter which exact triplet, only the amount of
+ triplets aith some parity.
+\end_layout
+
+\begin_layout Standard
+And there are 3 triplets, so there can be 0,1,2,3 which is 4 cases.
+\end_layout
+
+\begin_layout Standard
+Note that the 10th neuron fires at 50% so its options are symmetric and
+ therefore don't add probability options.
+ When we change it we will get 8 probabilities.
+\end_layout
+
+\begin_layout Section
+Random Projection Model
+\end_layout
+
+\begin_layout Standard
+The flow of information in the model
+\begin_inset Formula 
+\[
+Energy=\sum_{i}\lambda_{i}h_{i}\left(\boldsymbol{x}\right)=\sum_{i}\lambda_{i}g\left(\sum_{j}a_{i,j}-\theta_{i}\right)
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+And 
+\begin_inset Formula 
+\[
+P\left(\boldsymbol{x}\right)=\frac{1}{Z}exp\left(-Energy\right)
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+First, notice we are still working with a model from the same family of
+ the pairwise model:
+\begin_inset Formula 
+\[
+P\left(\boldsymbol{x}|\boldsymbol{\lambda}\right)=\frac{1}{Z}\cdot exp\left(-\sum_{i}\lambda_{i}f_{i}\left(\boldsymbol{x}\right)\right)
+\]
+
+\end_inset
+
+Where of course 
+\begin_inset Formula 
+\[
+Z=\sum_{\boldsymbol{x}}exp\left(-\sum_{i}\lambda_{i}f_{i}\left(\boldsymbol{x}\right)\right)
+\]
+
+\end_inset
+
+Therefore we can use the same derivations that in order to learn the true
+ probability by imitating the empirical one, we try to maximize the log-likeliho
+od which minimizes the KL-divergence, where
+\begin_inset Formula 
+\[
+\mathcal{L}\left(\boldsymbol{\lambda}\right)=-\sum_{i}\lambda_{i}\left\langle f_{i}\left(\boldsymbol{x}\right)\right\rangle _{emp}-log\ Z
+\]
+
+\end_inset
+
+Which its NLL becomes
+\begin_inset Formula 
+\[
+\mathcal{-L}\left(\boldsymbol{\lambda}\right)=\sum_{i}\lambda_{i}\left\langle f_{i}\left(\boldsymbol{x}\right)\right\rangle _{emp}+log\ Z
+\]
+
+\end_inset
+
+And therefore the gradient we get is 
+\begin_inset Formula 
+\[
+\nabla_{\lambda}NLL=\left\langle f_{i}\left(\boldsymbol{x}\right)\right\rangle _{emp}-\left\langle f_{i}\left(\boldsymbol{x}\right)\right\rangle _{model}
+\]
+
+\end_inset
+
+Only that this time the features are the intermediate neurons 
+\begin_inset Formula $h$
+\end_inset
+
+
+\begin_inset Formula 
+\[
+f_{i}\left(\boldsymbol{x}\right)=h_{i}\left(\boldsymbol{x}\right)=g\left(\sum_{j=1}^{N}a_{i,j}x_{j}\right)
+\]
+
+\end_inset
+
+where 
+\begin_inset Formula $g$
+\end_inset
+
+ is the threshold function with 
+\begin_inset Formula $\theta$
+\end_inset
+
+ predetermined threshold and so are 
+\begin_inset Formula $a_{i,j}$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Therefore our gradient becomes
+\begin_inset Formula 
+\[
+\nabla_{\lambda}NLL=\left\langle h_{i}\left(\boldsymbol{x}\right)\right\rangle _{emp}-\left\langle h_{i}\left(\boldsymbol{x}\right)\right\rangle _{model}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\end_body
+\end_document

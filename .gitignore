@@ -1,0 +1,32 @@
+# --- Raw Allen Brain Observatory data (~5.3 GB NWB/H5/metadata) ---
+# See data/RAW_DATA_GUIDE.md for exact download & regeneration instructions.
+data/allen_raw/
+
+# --- Large regenerable stimulus movie tensors (>80 MB each; .npz spike bins ARE tracked) ---
+data/allen_egron/movie/natural_movie_1.npy
+data/allen_egron/gratings_movies/gratings_conditions.npy
+
+# --- Incomplete / temporary checkpoints ---
+*.partial.pt
+
+# --- Presentations & generated plots (stored on Drive) ---
+Presenting/
+**/plots/
+
+# --- Python / Jupyter / Virtual envs ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# --- OS / Editor ---
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.log
